@@ -24,6 +24,7 @@ broken is replaced on the next activation; events Folyoo held for it are dropped
 
 n8n needs a public https address: Folyoo sends to no other. On your own server set `N8N_WEBHOOK_URL` (n8n 2.30.0 or
 later; before that `WEBHOOK_URL`, which newer versions still accept but call deprecated since 2.35.0).
+With `WEBHOOK_URL` alone the test URL can stay at the editor's address, which Folyoo may not reach.
 
 Every delivery is checked the way Standard Webhooks describes: an HMAC-SHA256 `v1,` signature made with the
 subscription's secret, and a timestamp no more than 5 minutes off. During a secret rotation the delivery carries two
