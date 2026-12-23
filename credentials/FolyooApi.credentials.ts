@@ -10,7 +10,7 @@ export class FolyooApi implements ICredentialType {
 
   icon: Icon = 'file:folyoo.svg';
 
-  documentationUrl = 'https://github.com/folyoo-labs/n8n-nodes-folyoo#credential-folyoo-api';
+  documentationUrl = 'https://github.com/folyoo-studio/n8n-nodes-folyoo#credential-folyoo-api';
 
   properties: INodeProperties[] = [
     {

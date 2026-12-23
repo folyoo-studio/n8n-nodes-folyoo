@@ -6,10 +6,10 @@
   "homepage": "https://folyoo.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/folyoo-labs/n8n-nodes-folyoo.git"
+    "url": "git+https://github.com/folyoo-studio/n8n-nodes-folyoo.git"
   },
   "bugs": {
-    "url": "https://github.com/folyoo-labs/n8n-nodes-folyoo/issues"
+    "url": "https://github.com/folyoo-studio/n8n-nodes-folyoo/issues"
   },
   "keywords": [
     "n8n-community-node-package",
