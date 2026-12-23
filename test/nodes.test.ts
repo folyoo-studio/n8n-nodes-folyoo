@@ -27,7 +27,7 @@ function fakeContext(answers: Answer[], extra: { url?: string; parameters?: IDat
   const staticData: IDataObject = extra.staticData ?? {};
   const context = {
     getNode: () => NODE,
-    getCredentials: async () => ({ apiKey: 'fyk_test', baseUrl: 'https://voice.folyoo.com/' }),
+    getCredentials: async () => ({ apiKey: 'fyk_test', baseUrl: 'https://api.folyoo.com/' }),
     getNodeWebhookUrl: () => extra.url ?? PRODUCTION_URL,
     getWorkflow: () => ({ id: 'w1', name: 'Neue Anrufe ins CRM', active: true }),
     getWorkflowStaticData: () => staticData,
@@ -65,7 +65,7 @@ describe('the trigger subscribes and unsubscribes', () => {
     const { context, requests } = fakeContext([createdAnswer('cm4target')]);
     assert.equal(await hooks.create.call(asHook(context)), true);
     assert.deepEqual(requests, [
-      { method: 'POST', url: 'https://voice.folyoo.com/v1/webhook-subscriptions', body: { url: PRODUCTION_URL, label: 'n8n: Neue Anrufe ins CRM' }, json: true },
+      { method: 'POST', url: 'https://api.folyoo.com/v1/webhook-subscriptions', body: { url: PRODUCTION_URL, label: 'n8n: Neue Anrufe ins CRM' }, json: true },
     ]);
   });
 
@@ -95,7 +95,7 @@ describe('the trigger subscribes and unsubscribes', () => {
 
     const listed = fakeContext([listedAnswer(['cm4target', 'active'])], { staticData });
     assert.equal(await hooks.checkExists.call(asHook(listed.context)), true);
-    assert.equal(listed.requests[0]?.url, 'https://voice.folyoo.com/v1/webhook-subscriptions');
+    assert.equal(listed.requests[0]?.url, 'https://api.folyoo.com/v1/webhook-subscriptions');
 
     const gone = fakeContext([listedAnswer(['cm4other', 'active'])], { staticData });
     assert.equal(await hooks.checkExists.call(asHook(gone.context)), false);
@@ -111,7 +111,7 @@ describe('the trigger subscribes and unsubscribes', () => {
     assert.equal(await hooks.checkExists.call(asHook(check.context)), false);
     assert.deepEqual(
       check.requests.map((request) => `${request.method} ${request.url}`),
-      ['GET https://voice.folyoo.com/v1/webhook-subscriptions', 'DELETE https://voice.folyoo.com/v1/webhook-subscriptions/cm4broken'],
+      ['GET https://api.folyoo.com/v1/webhook-subscriptions', 'DELETE https://api.folyoo.com/v1/webhook-subscriptions/cm4broken'],
     );
     const after = fakeContext([], { staticData });
     assert.equal(await hooks.delete.call(asHook(after.context)), true);
@@ -125,7 +125,7 @@ describe('the trigger subscribes and unsubscribes', () => {
     assert.equal(await hooks.checkExists.call(asHook(test.context)), false);
     await hooks.create.call(asHook(test.context));
     assert.equal(await hooks.delete.call(asHook(test.context)), true);
-    assert.deepEqual(test.requests.map((request) => `${request.method} ${request.url}`).at(-1), 'DELETE https://voice.folyoo.com/v1/webhook-subscriptions/cm4test');
+    assert.deepEqual(test.requests.map((request) => `${request.method} ${request.url}`).at(-1), 'DELETE https://api.folyoo.com/v1/webhook-subscriptions/cm4test');
 
     const production = fakeContext([listedAnswer(['cm4prod', 'pending'])], { staticData });
     assert.equal(await hooks.checkExists.call(asHook(production.context)), true);
@@ -140,7 +140,7 @@ describe('the trigger subscribes and unsubscribes', () => {
 
     const removed = fakeContext([undefined], { staticData: await subscribed('cm4/target') });
     assert.equal(await hooks.delete.call(asHook(removed.context)), true);
-    assert.deepEqual(removed.requests, [{ method: 'DELETE', url: 'https://voice.folyoo.com/v1/webhook-subscriptions/cm4%2Ftarget', json: true }]);
+    assert.deepEqual(removed.requests, [{ method: 'DELETE', url: 'https://api.folyoo.com/v1/webhook-subscriptions/cm4%2Ftarget', json: true }]);
     assert.equal(await hooks.delete.call(asHook(fakeContext([], { staticData: removed.staticData }).context)), true);
 
     const gone = fakeContext([refusal(404)], { staticData: await subscribed('cm4target') });
@@ -263,7 +263,7 @@ describe('the Folyoo node', () => {
   it('reads one call by its id', async () => {
     const { context, requests } = fakeContext([call(1)], { parameters: { resource: 'call', operation: 'get', callId: 'cm4call1' } });
     assert.deepEqual(await node.execute.call(asExecute(context)), [[{ json: call(1), pairedItem: { item: 0 } }]]);
-    assert.deepEqual(requests, [{ method: 'GET', url: 'https://voice.folyoo.com/v1/calls/cm4call1', json: true }]);
+    assert.deepEqual(requests, [{ method: 'GET', url: 'https://api.folyoo.com/v1/calls/cm4call1', json: true }]);
   });
 
   it('pages through requests up to the limit, with kind and since', async () => {
@@ -280,7 +280,7 @@ describe('the Folyoo node', () => {
         { since: '2026-12-19T10:15:00.000Z', kind: 'appointment_booked', limit: 50, cursor: 'c1' },
       ],
     );
-    assert.equal(requests[0]?.url, 'https://voice.folyoo.com/v1/requests');
+    assert.equal(requests[0]?.url, 'https://api.folyoo.com/v1/requests');
   });
 
   it('reads every page when asked for all', async () => {

@@ -12,7 +12,7 @@ enter `n8n-nodes-folyoo`.
 
 - **API Key**: a key from the Folyoo portal (Integrationen, "Für Technik-Profis"). It starts with `fyk_` and is sent as
   `Authorization: Bearer`. For the Folyoo Trigger, tick "Darf Webhooks anlegen" when you create the key.
-- **Base URL**: `https://voice.folyoo.com`. Leave it unless Folyoo gives you another one.
+- **Base URL**: `https://api.folyoo.com`. Leave it unless Folyoo gives you another one.
 
 The connection test reads `GET /v1/company`.
 

@@ -6,7 +6,7 @@ import { NodeApiError, NodeOperationError } from 'n8n-workflow';
 import type { IDataObject, IExecuteFunctions, IHookFunctions, IHttpRequestMethods, INode, JsonObject } from 'n8n-workflow';
 
 export const CREDENTIAL_NAME = 'folyooApi';
-export const DEFAULT_BASE_URL = 'https://voice.folyoo.com';
+export const DEFAULT_BASE_URL = 'https://api.folyoo.com';
 export const CALL_COMPLETED = 'call.completed';
 
 export const ROUTES = {
